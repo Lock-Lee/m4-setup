@@ -10,7 +10,7 @@ Oh My Zsh, zsh plugins), Editor / IDE, Mobile (Maestro, CocoaPods, JDK 17,
 scrcpy…), Languages, Container / Backend (OrbStack, Docker…), API / Network,
 CLI, Apps and AI.
 
-`index.html` is the earlier one-page checklist version of the same setup.
+The GitHub Pages site lives in `docs/` (download page + `checklist.html`, the earlier one-page checklist).
 
 ## Build
 
