@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M4 dev setup checklist</title>
+<meta name="claude:search" content="A tickable checklist for setting up a new Apple Silicon Mac for mobile and web development: Homebrew, packages, JDK, Android SDK, Node, React Native, shell variables, ngrok and SSH keys. Each step has its commands with a Copy button, and progress is remembered in the browser. Like a setup runbook or install to-do list, in Thai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eeea);--mute:light-dark(#5b5b5b,#b3aaa4);--line:light-dark(#e4e4e4,#2c2421);--acc:#ff4a1c;--code:light-dark(#f4f2f0,#1e1714);--done:light-dark(#9a9a9a,#76706b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--acc);color:#120d0b;padding-block:clamp(24px,4vw,48px);position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;position:relative}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Sofia Sans Condensed","IBM Plex Sans Thai",sans-serif;margin:0}
+header p{margin:8px 0 0;max-width:60ch;font-size:16px}
+.big{font:800 clamp(64px,13vw,150px)/.85 "Sofia Sans Condensed",sans-serif;text-align:right}
+.big small{display:block;font:600 15px/1.3 "Instrument Sans","IBM Plex Sans Thai",sans-serif;margin-top:8px}
+.bar{grid-column:1/-1;height:14px;background:rgba(0,0,0,.18);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#120d0b;transition:width .3s}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools nav{display:flex;gap:6px;overflow-x:auto;flex:1 1 320px;padding-block:2px}
+.tools nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
+.tools nav a b{color:var(--acc);font-weight:600;margin-left:4px}
+button{font:600 14px/1 inherit;font-family:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.tog{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}
+main{padding-block:12px 64px}
+section{padding-top:28px}
+h2{font:800 clamp(26px,4vw,34px)/1.1 "Sofia Sans Condensed","IBM Plex Sans Thai",sans-serif;margin:0 0 4px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+h2 span{font:600 15px "Instrument Sans",sans-serif;color:var(--mute)}
+h2 span.ok{color:var(--acc)}
+.sec-note{color:var(--mute);margin:0 0 8px;max-width:70ch}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.step input{appearance:none;width:30px;height:30px;margin:6px 7px;border:2px solid var(--ink);border-radius:7px;cursor:pointer;display:grid;place-content:center;background:var(--bg)}
+.step input:checked{background:var(--acc);border-color:var(--acc)}
+.step input:checked::after{content:"";width:12px;height:7px;border:3px solid #120d0b;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.step h3{margin:6px 0 2px;font-size:17px;font-weight:600;cursor:pointer}
+.step .tag{font-size:13px;font-weight:600;border:1px solid var(--mute);color:var(--mute);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.step p{margin:0 0 8px;color:var(--mute);font-size:15px;max-width:72ch}
+.step.done h3{color:var(--done);text-decoration:line-through}
+.step.done .body{opacity:.55}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:var(--code);border-radius:8px;margin:0 0 8px}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace}
+.cmd button{border:0;border-left:1px solid var(--line);border-radius:0 8px 8px 0;background:transparent;min-width:72px}
+.cmd button:hover{background:var(--ink);color:var(--bg)}
+.cmd button.ok{color:var(--acc)}
+.hide-done .step.done{display:none}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute);font-size:14px}
+#bye{display:none;align-items:center;gap:10px;font-size:14px}
+#bye.on{display:flex}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:560px){header .wrap{grid-template-columns:1fr}.big{text-align:left}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>ติดตั้งเครื่อง Mac M4 สำหรับ dev</h1>
+      <p>ติ๊กทีละขั้นระหว่างติดตั้ง กด Copy เพื่อคัดลอกคำสั่งไปวางใน Terminal ความคืบหน้าจะจำไว้ในเบราว์เซอร์นี้</p>
+    </div>
+    <div class="big"><span id="pct">0%</span><small id="cnt">0 จาก 0 ขั้น</small></div>
+    <div class="bar"><i id="fill"></i></div>
+  </div>
+</header>
+
+<div class="tools band">
+  <div class="wrap">
+    <nav id="nav" aria-label="หมวด"></nav>
+    <label class="tog"><input type="checkbox" id="hide"> ซ่อนที่ทำแล้ว</label>
+    <button id="copyLeft" type="button">Copy คำสั่งที่เหลือ</button>
+    <button id="reset" type="button">เริ่มใหม่</button>
+    <span id="bye">ล้างแล้ว <button id="undo" type="button">ย้อนกลับ</button></span>
+  </div>
+</div>
+
+<main class="band"><div class="wrap" id="list"></div></main>
+
+<footer class="band"><div class="wrap">อัปเดต ธ.ค. 2026 · ใช้กับ Mac M4 (และ Apple Silicon รุ่นอื่น) บน macOS ปัจจุบัน · CocoaPods trunk เป็น read-only แล้ว: React Native / Flutter กำลังย้ายไป Swift Package Manager ให้ดูเอกสารของเวอร์ชันที่ใช้</div></footer>
+
+<script>
+{
+const S=[
+ {id:'base',t:'พื้นฐาน',n:'ทำก่อนอย่างอื่น',steps:[
+  {id:'clt',t:'Xcode Command Line Tools',d:'มี git, clang และ make ที่ Homebrew ต้องใช้',c:['xcode-select --install']},
+  {id:'brew',t:'ลง Homebrew',c:['/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"']},
+  {id:'brewenv',t:'ใส่ brew ลง PATH',d:'บรรทัดนี้อยู่ใน ~/.zprofile ส่วน env อื่นๆ อยู่ใน ~/.zshrc',c:['echo \'eval "$(/opt/homebrew/bin/brew shellenv)"\' >> ~/.zprofile && eval "$(/opt/homebrew/bin/brew shellenv)"']},
+  {id:'rosetta',opt:1,t:'Rosetta 2',d:'ลงเฉพาะเมื่อต้องรันแอปหรือเครื่องมือที่ยังเป็น Intel',c:['softwareupdate --install-rosetta --agree-to-license']}
+ ]},
+ {id:'pkg',t:'แพ็กเกจ',n:'ไม่ต้องใส่ arch -arm64 แล้ว เพราะ Terminal บน Apple Silicon รันแบบ arm64 อยู่แล้ว',steps:[
+  {id:'cli',t:'เครื่องมือ command line',c:['brew install git gh watchman cocoapods make imagesnap ngrok']},
+  {id:'apps',t:'แอป และ JDK 17 (Zulu)',d:'zulu@17 คือ JDK ที่ React Native docs แนะนำ ไม่ต้องทำ symlink เอง',c:['brew install --cask visual-studio-code postman android-studio blackhole-2ch zulu@17']},
+  {id:'sdk',t:'ตั้งค่า Android SDK',d:'เปิด Android Studio → More Actions → SDK Manager แล้วติ๊ก Android SDK Platform, Build-Tools, Command-line Tools (latest) และ Emulator'},
+  {id:'nvm',t:'ลง nvm และ Node LTS',d:'ใช้สคริปต์ทางการ เพราะ brew ไม่รองรับ nvm อย่างเป็นทางการ',c:['curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash','nvm install --lts']},
+  {id:'bun',opt:1,t:'Bun',c:['curl -fsSL https://bun.sh/install | bash']},
+  {id:'flutter',opt:1,t:'Flutter SDK',d:'โหลด SDK ไปไว้ที่ ~/flutter หรือลงผ่านส่วนขยาย Flutter ใน VS Code แล้วรัน flutter doctor',c:['flutter doctor']}
+ ]},
+ {id:'env',t:'Environment',n:'วางชุดนี้ลงท้ายไฟล์ ~/.zshrc แล้ว source',steps:[
+  {id:'zshrc',t:'เปิด ~/.zshrc',c:['code ~/.zshrc']},
+  {id:'vars',t:'วางตัวแปรทั้งหมด',d:'ไม่มี ANDROID_SDK_ROOT, GRADLE_USER_HOME หรือ CPPFLAGS ของ openjdk@11 แล้ว เพราะเลิกใช้หรือตั้งค่าผิด',c:[`# Java (Zulu 17)
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
+
+# Android
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/emulator"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"
+export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
+
+# Go
+export GOPATH="$HOME/go"
+export PATH="$PATH:$GOPATH/bin"
+
+# GNU make
+export PATH="/opt/homebrew/opt/make/libexec/gnubin:$PATH"
+
+# Bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Flutter
+export PATH="$HOME/flutter/bin:$PATH"
+
+# nvm
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \\. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \\. "$NVM_DIR/bash_completion"`]},
+  {id:'src',t:'โหลดค่าใหม่และตรวจ',c:['source ~/.zshrc','java -version && adb --version && node -v']}
+ ]},
+ {id:'rn',t:'React Native (iOS)',n:'รันในโฟลเดอร์โปรเจกต์ ไม่ต้อง sudo gem install ffi แล้ว',steps:[
+  {id:'pods',t:'ลง Pods',d:'ถ้าโปรเจกต์ไม่มี Gemfile ใช้ cd ios && pod install แทน',c:['bundle install && cd ios && bundle exec pod install']}
+ ]},
+ {id:'shell',t:'ZSH theme',steps:[
+  {id:'theme',opt:1,t:'ธีมตามวิดีโอเดิม',d:'youtube.com/watch?v=pTW02GMeI74',link:'https://www.youtube.com/watch?v=pTW02GMeI74'},
+  {id:'starship',opt:1,t:'หรือใช้ Starship',d:'ตั้งค่าง่ายกว่า',c:['brew install starship && echo \'eval "$(starship init zsh)"\' >> ~/.zshrc']}
+ ]},
+ {id:'ngrok',t:'ngrok',steps:[
+  {id:'ntoken',t:'ใส่ authtoken',d:'เอา token จากหน้า dashboard ของ ngrok มาแทน YOUR_TOKEN',c:['ngrok config add-authtoken YOUR_TOKEN']},
+  {id:'nrun',t:'เปิด tunnel พอร์ต 3000',d:'v3 ให้ URL แบบ https เป็นค่าเริ่มต้น ไม่ใช้ --scheme http แล้ว',c:['ngrok http 3000']}
+ ]},
+ {id:'ssh',t:'SSH key',steps:[
+  {id:'keygen',t:'สร้าง key ed25519',d:'แก้อีเมลเป็นของตัวเอง ใช้ RSA 4096 เฉพาะเซิร์ฟเวอร์เก่าที่ไม่รองรับ ed25519',c:['ssh-keygen -t ed25519 -C "your_email@example.com"']},
+  {id:'agent',t:'เพิ่มเข้า Keychain',c:['ssh-add --apple-use-keychain ~/.ssh/id_ed25519']},
+  {id:'sshcfg',t:'ตั้ง ~/.ssh/config',d:'ไม่ต้อง ssh-add ใหม่ทุกครั้งที่รีสตาร์ท',c:["printf 'Host *\\n  AddKeysToAgent yes\\n  UseKeychain yes\\n  IdentityFile ~/.ssh/id_ed25519\\n' >> ~/.ssh/config"]},
+  {id:'pub',t:'คัดลอก public key ไปใส่ GitHub',d:'GitHub → Settings → SSH and GPG keys → New SSH key',c:['pbcopy < ~/.ssh/id_ed25519.pub','ssh -T git@github.com']}
+ ]}
+];
+const KEY='m4-setup-v1';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=S.flatMap(s=>s.steps.map(x=>({...x,sec:s.id})));
+const $=id=>document.getElementById(id);
+
+$('list').innerHTML=S.map(s=>`<section id="${s.id}"><h2>${esc(s.t)} <span data-sec="${s.id}"></span></h2>${s.n?`<p class="sec-note">${esc(s.n)}</p>`:''}${s.steps.map(x=>`
+<div class="step" data-id="${x.id}">
+ <input type="checkbox" id="c-${x.id}" aria-labelledby="t-${x.id}">
+ <div><h3 id="t-${x.id}"><label for="c-${x.id}">${esc(x.t)}</label>${x.opt?'<span class="tag">ไม่บังคับ</span>':''}</h3>
+ <div class="body">${x.d?`<p>${x.link?`<a href="${x.link}" target="_blank" rel="noopener">${esc(x.d)}</a>`:esc(x.d)}</p>`:''}${(x.c||[]).map((c,i)=>`<div class="cmd"><pre><code>${esc(c)}</code></pre><button type="button" data-copy="${x.id}:${i}">Copy</button></div>`).join('')}</div></div>
+</div>`).join('')}</section>`).join('');
+
+function paint(){
+  const req=all.filter(x=>!x.opt), n=all.filter(x=>done[x.id]).length, nr=req.filter(x=>done[x.id]).length;
+  const p=Math.round(nr/req.length*100);
+  $('pct').textContent=p+'%';
+  $('cnt').textContent=`ขั้นหลัก ${nr} จาก ${req.length} · ทั้งหมด ${n} จาก ${all.length}`;
+  $('fill').style.width=p+'%';
+  for(const el of document.querySelectorAll('.step')){const d=!!done[el.dataset.id];el.classList.toggle('done',d);el.querySelector('input').checked=d}
+  $('nav').innerHTML=S.map(s=>{const t=s.steps.length,k=s.steps.filter(x=>done[x.id]).length;return `<a href="#${s.id}">${esc(s.t)}<b>${k}/${t}</b></a>`}).join('');
+  for(const el of document.querySelectorAll('[data-sec]')){const s=S.find(z=>z.id===el.dataset.sec),k=s.steps.filter(x=>done[x.id]).length;el.textContent=k===s.steps.length?'เสร็จแล้ว':`${k}/${s.steps.length}`;el.className=k===s.steps.length?'ok':''}
+}
+
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text);btn.textContent='คัดลอกแล้ว';btn.classList.add('ok')}
+  catch(e){btn.textContent='คัดลอกไม่ได้'}
+  setTimeout(()=>{btn.textContent=btn.dataset.label||'Copy';btn.classList.remove('ok')},1600);
+}
+
+$('list').addEventListener('change',e=>{
+  const st=e.target.closest('.step');if(!st)return;
+  if(e.target.checked)done[st.dataset.id]=1;else delete done[st.dataset.id];
+  save();paint();
+});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const [id,i]=b.dataset.copy.split(':');copy(all.find(x=>x.id===id).c[+i],b);
+});
+$('copyLeft').dataset.label='Copy คำสั่งที่เหลือ';
+$('copyLeft').addEventListener('click',e=>{
+  const left=all.filter(x=>!done[x.id]&&!x.opt&&x.c).map(x=>`# ${x.t}\n${x.c.join('\n')}`).join('\n\n');
+  copy(left||'# ครบทุกขั้นแล้ว',e.currentTarget);
+});
+let prev=null,tm;
+$('reset').addEventListener('click',()=>{
+  prev={...done};done={};save();paint();$('bye').classList.add('on');
+  clearTimeout(tm);tm=setTimeout(()=>$('bye').classList.remove('on'),8000);
+});
+$('undo').addEventListener('click',()=>{if(prev){done=prev;prev=null;save();paint()}$('bye').classList.remove('on')});
+let hide=false;try{hide=localStorage.getItem(KEY+'-hide')==='1'}catch(e){}
+$('hide').checked=hide;document.body.classList.toggle('hide-done',hide);
+$('hide').addEventListener('change',e=>{document.body.classList.toggle('hide-done',e.target.checked);try{localStorage.setItem(KEY+'-hide',e.target.checked?'1':'0')}catch(err){}});
+paint();
+}
+</script>
+</body>
+</html>

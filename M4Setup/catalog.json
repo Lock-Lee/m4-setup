@@ -1,0 +1,1284 @@
+{
+ "tabs": [
+  {
+   "id": "essentials",
+   "title": "Essentials",
+   "symbol": "star.fill",
+   "tools": [
+    {
+     "id": "git",
+     "kind": "f",
+     "token": "git",
+     "name": "git",
+     "note": "Version control",
+     "symbol": "arrow.triangle.branch",
+     "rec": true,
+     "icon": "git.svg",
+     "hex": "F03C2E"
+    },
+    {
+     "id": "gh",
+     "kind": "f",
+     "token": "gh",
+     "name": "GitHub CLI",
+     "note": "PRs and issues from the terminal",
+     "symbol": "person.2.circle.fill",
+     "rec": true,
+     "icon": "gh.svg",
+     "hex": "181717"
+    },
+    {
+     "id": "zshrc",
+     "kind": "s",
+     "token": "",
+     "name": "~/.zshrc variables",
+     "note": "JAVA_HOME, ANDROID_HOME, PATH, nvm",
+     "symbol": "terminal.fill",
+     "rec": true,
+     "check": [
+      "zshrc-marker"
+     ],
+     "script": "",
+     "icon": "zshrc.svg",
+     "hex": "F15A24"
+    },
+    {
+     "id": "xcodes",
+     "kind": "c",
+     "token": "xcodes-app",
+     "name": "Xcodes",
+     "note": "Install and switch Xcode versions",
+     "symbol": "hammer.fill",
+     "rec": false,
+     "apps": [
+      "Xcodes.app"
+     ],
+     "icon": "xcodes.svg",
+     "hex": "147EFB"
+    },
+    {
+     "id": "rosetta",
+     "kind": "s",
+     "token": "",
+     "name": "Rosetta 2",
+     "note": "Run older Intel apps",
+     "symbol": "arrow.triangle.2.circlepath",
+     "rec": false,
+     "check": [
+      "/Library/Apple/usr/libexec/oah/libRosettaRuntime"
+     ],
+     "script": "softwareupdate --install-rosetta --agree-to-license",
+     "icon": "rosetta.svg",
+     "hex": "000000"
+    },
+    {
+     "id": "raycast",
+     "kind": "c",
+     "token": "raycast",
+     "name": "Raycast",
+     "note": "Spotlight replacement + extensions",
+     "symbol": "magnifyingglass",
+     "rec": false,
+     "apps": [
+      "Raycast.app"
+     ],
+     "icon": "raycast.png"
+    },
+    {
+     "id": "rectangle",
+     "kind": "c",
+     "token": "rectangle",
+     "name": "Rectangle",
+     "note": "Window snapping shortcuts",
+     "symbol": "rectangle.split.2x1",
+     "rec": false,
+     "apps": [
+      "Rectangle.app"
+     ],
+     "icon": "rectangle.png"
+    }
+   ]
+  },
+  {
+   "id": "terminal",
+   "title": "Terminal",
+   "symbol": "terminal.fill",
+   "tools": [
+    {
+     "id": "p10k",
+     "kind": "f",
+     "token": "powerlevel10k",
+     "name": "Powerlevel10k",
+     "note": "Fast, configurable zsh theme",
+     "symbol": "bolt.fill",
+     "rec": false,
+     "zshrc": [
+      "source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme",
+      "[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh"
+     ]
+    },
+    {
+     "id": "nerdfont",
+     "kind": "c",
+     "token": "font-meslo-lg-nerd-font",
+     "name": "MesloLGS Nerd Font",
+     "note": "Icon font for Powerlevel10k",
+     "symbol": "textformat",
+     "rec": false,
+     "apps": []
+    },
+    {
+     "id": "ohmyzsh",
+     "kind": "s",
+     "token": "",
+     "name": "Oh My Zsh",
+     "note": "zsh plugin and theme framework",
+     "symbol": "circle.grid.cross.fill",
+     "rec": false,
+     "zshrc": [
+      "export ZSH=\"$HOME/.oh-my-zsh\"",
+      "source $ZSH/oh-my-zsh.sh"
+     ],
+     "check": [
+      "~/.oh-my-zsh/oh-my-zsh.sh"
+     ],
+     "script": "RUNZSH=no CHSH=no sh -c \"$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\" \"\" --unattended --keep-zshrc"
+    },
+    {
+     "id": "zshauto",
+     "kind": "f",
+     "token": "zsh-autosuggestions",
+     "name": "zsh-autosuggestions",
+     "note": "Suggests commands from history",
+     "symbol": "text.cursor",
+     "rec": false,
+     "zshrc": [
+      "source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+     ]
+    },
+    {
+     "id": "zshsyntax",
+     "kind": "f",
+     "token": "zsh-syntax-highlighting",
+     "name": "zsh-syntax-highlighting",
+     "note": "Colors commands as you type",
+     "symbol": "paintpalette.fill",
+     "rec": false,
+     "zshrc": [
+      "source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+     ]
+    },
+    {
+     "id": "starship",
+     "kind": "f",
+     "token": "starship",
+     "name": "Starship",
+     "note": "Cross-shell prompt (use instead of Powerlevel10k)",
+     "symbol": "sparkles",
+     "rec": false,
+     "zshrc": [
+      "eval \"$(starship init zsh)\""
+     ],
+     "icon": "starship.svg",
+     "hex": "DD0B78"
+    },
+    {
+     "id": "iterm2",
+     "kind": "c",
+     "token": "iterm2",
+     "name": "iTerm2",
+     "note": "Popular terminal",
+     "symbol": "terminal",
+     "rec": false,
+     "apps": [
+      "iTerm.app"
+     ],
+     "icon": "iterm2.svg",
+     "hex": "000000"
+    },
+    {
+     "id": "ghostty",
+     "kind": "c",
+     "token": "ghostty",
+     "name": "Ghostty",
+     "note": "Fast GPU terminal",
+     "symbol": "terminal",
+     "rec": false,
+     "apps": [
+      "Ghostty.app"
+     ],
+     "icon": "ghostty.svg",
+     "hex": "3551F3"
+    },
+    {
+     "id": "warp",
+     "kind": "c",
+     "token": "warp",
+     "name": "Warp",
+     "note": "Terminal with AI",
+     "symbol": "terminal",
+     "rec": false,
+     "apps": [
+      "Warp.app"
+     ],
+     "icon": "warp.png"
+    }
+   ]
+  },
+  {
+   "id": "editors",
+   "title": "Editor / IDE",
+   "symbol": "chevron.left.forwardslash.chevron.right",
+   "tools": [
+    {
+     "id": "vscode",
+     "kind": "c",
+     "token": "visual-studio-code",
+     "name": "VS Code",
+     "note": "Code editor",
+     "symbol": "chevron.left.forwardslash.chevron.right",
+     "rec": true,
+     "apps": [
+      "Visual Studio Code.app"
+     ],
+     "icon": "vscode.png"
+    },
+    {
+     "id": "zed",
+     "kind": "c",
+     "token": "zed",
+     "name": "Zed",
+     "note": "Very fast editor",
+     "symbol": "bolt.fill",
+     "rec": false,
+     "apps": [
+      "Zed.app"
+     ],
+     "icon": "zed.png"
+    },
+    {
+     "id": "sublime",
+     "kind": "c",
+     "token": "sublime-text",
+     "name": "Sublime Text",
+     "note": "Lightweight editor",
+     "symbol": "doc.text",
+     "rec": false,
+     "apps": [
+      "Sublime Text.app"
+     ],
+     "icon": "sublime.png"
+    },
+    {
+     "id": "jetbrains",
+     "kind": "c",
+     "token": "jetbrains-toolbox",
+     "name": "JetBrains Toolbox",
+     "note": "Install IntelliJ, WebStorm, etc.",
+     "symbol": "wrench.and.screwdriver.fill",
+     "rec": false,
+     "apps": [
+      "JetBrains Toolbox.app"
+     ],
+     "icon": "jetbrains.png"
+    },
+    {
+     "id": "android",
+     "kind": "c",
+     "token": "android-studio",
+     "name": "Android Studio",
+     "note": "Android SDK + Emulator",
+     "symbol": "iphone.gen3",
+     "rec": true,
+     "apps": [
+      "Android Studio.app"
+     ],
+     "icon": "android.png"
+    },
+    {
+     "id": "ghdesktop",
+     "kind": "c",
+     "token": "github",
+     "name": "GitHub Desktop",
+     "note": "Git GUI",
+     "symbol": "macwindow",
+     "rec": false,
+     "apps": [
+      "GitHub Desktop.app"
+     ],
+     "icon": "ghdesktop.svg",
+     "hex": "181717"
+    },
+    {
+     "id": "fork",
+     "kind": "c",
+     "token": "fork",
+     "name": "Fork",
+     "note": "Git client",
+     "symbol": "arrow.triangle.branch",
+     "rec": false,
+     "apps": [
+      "Fork.app"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mobile",
+   "title": "Mobile",
+   "symbol": "iphone",
+   "tools": [
+    {
+     "id": "maestro",
+     "kind": "s",
+     "token": "",
+     "name": "Maestro",
+     "note": "UI testing for iOS / Android",
+     "symbol": "theatermasks.fill",
+     "rec": false,
+     "check": [
+      "~/.maestro/bin/maestro"
+     ],
+     "script": "curl -fsSL \"https://get.maestro.mobile.dev\" | bash",
+     "icon": "maestro.png"
+    },
+    {
+     "id": "watchman",
+     "kind": "f",
+     "token": "watchman",
+     "name": "Watchman",
+     "note": "File watcher for React Native",
+     "symbol": "eye.fill",
+     "rec": true,
+     "icon": "watchman.png"
+    },
+    {
+     "id": "cocoapods",
+     "kind": "f",
+     "token": "cocoapods",
+     "name": "CocoaPods",
+     "note": "iOS dependency manager",
+     "symbol": "shippingbox.fill",
+     "rec": true,
+     "icon": "cocoapods.svg",
+     "hex": "EE3322"
+    },
+    {
+     "id": "zulu",
+     "kind": "c",
+     "token": "zulu@17",
+     "name": "JDK 17 (Zulu)",
+     "note": "For Android / React Native",
+     "symbol": "cup.and.saucer.fill",
+     "rec": true,
+     "apps": [],
+     "icon": "zulu.svg",
+     "hex": "000000"
+    },
+    {
+     "id": "flutter",
+     "kind": "c",
+     "token": "flutter",
+     "name": "Flutter",
+     "note": "Flutter SDK",
+     "symbol": "bird.fill",
+     "rec": false,
+     "apps": [],
+     "icon": "flutter.png"
+    },
+    {
+     "id": "fastlane",
+     "kind": "f",
+     "token": "fastlane",
+     "name": "fastlane",
+     "note": "Automate builds and store releases",
+     "symbol": "airplane",
+     "rec": false,
+     "icon": "fastlane.svg",
+     "hex": "00F200"
+    },
+    {
+     "id": "eas",
+     "kind": "s",
+     "token": "",
+     "name": "EAS CLI",
+     "note": "Build/submit Expo apps (needs Node)",
+     "symbol": "e.circle.fill",
+     "rec": false,
+     "check": [
+      "~/.nvm/versions/node/*/bin/eas"
+     ],
+     "script": "[ -s \"$HOME/.nvm/nvm.sh\" ] && . \"$HOME/.nvm/nvm.sh\"\nif command -v npm >/dev/null; then npm install -g eas-cli; else echo \"Skipping EAS CLI: Node not found (also pick nvm + Node LTS)\"; fi",
+     "icon": "eas.svg",
+     "hex": "1C2024"
+    },
+    {
+     "id": "scrcpy",
+     "kind": "f",
+     "token": "scrcpy",
+     "name": "scrcpy",
+     "note": "Mirror Android screen to Mac",
+     "symbol": "rectangle.on.rectangle",
+     "rec": false,
+     "icon": "scrcpy.png"
+    },
+    {
+     "id": "adb",
+     "kind": "c",
+     "token": "android-platform-tools",
+     "name": "Android platform-tools",
+     "note": "adb, fastboot without Android Studio",
+     "symbol": "cable.connector",
+     "rec": false,
+     "apps": [],
+     "icon": "adb.png"
+    },
+    {
+     "id": "reactotron",
+     "kind": "c",
+     "token": "reactotron",
+     "name": "Reactotron",
+     "note": "debug React Native",
+     "symbol": "ant.fill",
+     "rec": false,
+     "apps": [
+      "Reactotron.app"
+     ]
+    },
+    {
+     "id": "proxyman",
+     "kind": "c",
+     "token": "proxyman",
+     "name": "Proxyman",
+     "note": "Inspect HTTP(S) from devices",
+     "symbol": "network.badge.shield.half.filled",
+     "rec": false,
+     "apps": [
+      "Proxyman.app"
+     ],
+     "icon": "proxyman.png"
+    },
+    {
+     "id": "xcbeautify",
+     "kind": "f",
+     "token": "xcbeautify",
+     "name": "xcbeautify",
+     "note": "Readable xcodebuild output",
+     "symbol": "text.alignleft",
+     "rec": false
+    },
+    {
+     "id": "swiftlint",
+     "kind": "f",
+     "token": "swiftlint",
+     "name": "SwiftLint",
+     "note": "Lint Swift code",
+     "symbol": "checkmark.seal",
+     "rec": false,
+     "icon": "swiftlint.svg",
+     "hex": "F05138"
+    }
+   ]
+  },
+  {
+   "id": "runtime",
+   "title": "Languages",
+   "symbol": "cube.fill",
+   "tools": [
+    {
+     "id": "nvm",
+     "kind": "s",
+     "token": "",
+     "name": "nvm + Node LTS",
+     "note": "Node version manager",
+     "symbol": "hexagon.fill",
+     "rec": true,
+     "check": [
+      "~/.nvm/nvm.sh"
+     ],
+     "script": "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | PROFILE=/dev/null bash\nexport NVM_DIR=\"$HOME/.nvm\"; . \"$NVM_DIR/nvm.sh\"\nnvm install --lts",
+     "icon": "nvm.svg",
+     "hex": "5FA04E"
+    },
+    {
+     "id": "pnpm",
+     "kind": "f",
+     "token": "pnpm",
+     "name": "pnpm",
+     "note": "Fast, disk-efficient package manager",
+     "symbol": "shippingbox",
+     "rec": false,
+     "icon": "pnpm.svg",
+     "hex": "F69220"
+    },
+    {
+     "id": "bun",
+     "kind": "s",
+     "token": "",
+     "name": "Bun",
+     "note": "JS runtime + package manager",
+     "symbol": "circle.hexagongrid.fill",
+     "rec": false,
+     "check": [
+      "~/.bun/bin/bun"
+     ],
+     "script": "curl -fsSL https://bun.sh/install | bash",
+     "icon": "bun.svg",
+     "hex": "000000"
+    },
+    {
+     "id": "deno",
+     "kind": "f",
+     "token": "deno",
+     "name": "Deno",
+     "note": "JS/TS runtime",
+     "symbol": "circle.fill",
+     "rec": false,
+     "icon": "deno.svg",
+     "hex": "000000"
+    },
+    {
+     "id": "uv",
+     "kind": "f",
+     "token": "uv",
+     "name": "uv",
+     "note": "Python versions + packages",
+     "symbol": "chevron.left.slash.chevron.right",
+     "rec": false,
+     "icon": "uv.svg",
+     "hex": "DE5FE9"
+    },
+    {
+     "id": "go",
+     "kind": "f",
+     "token": "go",
+     "name": "Go",
+     "note": "Go language",
+     "symbol": "g.circle.fill",
+     "rec": false,
+     "icon": "go.svg",
+     "hex": "00ADD8"
+    },
+    {
+     "id": "rustup",
+     "kind": "f",
+     "token": "rustup",
+     "name": "Rust (rustup)",
+     "note": "Rust toolchain",
+     "symbol": "gearshape.2.fill",
+     "rec": false,
+     "icon": "rustup.svg",
+     "hex": "000000"
+    },
+    {
+     "id": "rbenv",
+     "kind": "f",
+     "token": "rbenv",
+     "name": "rbenv",
+     "note": "Ruby version manager",
+     "symbol": "diamond.fill",
+     "rec": false,
+     "icon": "rbenv.svg",
+     "hex": "CC342D"
+    }
+   ]
+  },
+  {
+   "id": "backend",
+   "title": "Container / Backend",
+   "symbol": "server.rack",
+   "tools": [
+    {
+     "id": "orbstack",
+     "kind": "c",
+     "token": "orbstack",
+     "name": "OrbStack",
+     "note": "Fast, light Docker + Linux VMs",
+     "symbol": "shippingbox.circle.fill",
+     "rec": false,
+     "apps": [
+      "OrbStack.app"
+     ],
+     "icon": "orbstack.png"
+    },
+    {
+     "id": "docker",
+     "kind": "c",
+     "token": "docker-desktop",
+     "name": "Docker Desktop",
+     "note": "Official Docker app",
+     "symbol": "shippingbox.fill",
+     "rec": false,
+     "apps": [
+      "Docker.app"
+     ],
+     "icon": "docker.svg",
+     "hex": "6172FF"
+    },
+    {
+     "id": "kubectl",
+     "kind": "f",
+     "token": "kubernetes-cli",
+     "name": "kubectl",
+     "note": "Kubernetes CLI",
+     "symbol": "helm",
+     "rec": false,
+     "icon": "kubectl.svg",
+     "hex": "326CE5"
+    },
+    {
+     "id": "k9s",
+     "kind": "f",
+     "token": "k9s",
+     "name": "k9s",
+     "note": "Kubernetes terminal UI",
+     "symbol": "dog.fill",
+     "rec": false
+    },
+    {
+     "id": "helm",
+     "kind": "f",
+     "token": "helm",
+     "name": "Helm",
+     "note": "Kubernetes package manager",
+     "symbol": "helm",
+     "rec": false,
+     "icon": "helm.svg",
+     "hex": "0F1689"
+    },
+    {
+     "id": "postgres",
+     "kind": "f",
+     "token": "postgresql@17",
+     "name": "PostgreSQL 17",
+     "note": "Database",
+     "symbol": "cylinder.split.1x2.fill",
+     "rec": false,
+     "icon": "postgres.svg",
+     "hex": "4169E1"
+    },
+    {
+     "id": "redis",
+     "kind": "f",
+     "token": "redis",
+     "name": "Redis",
+     "note": "cache / key-value",
+     "symbol": "bolt.horizontal.fill",
+     "rec": false,
+     "icon": "redis.svg",
+     "hex": "FF4438"
+    },
+    {
+     "id": "tableplus",
+     "kind": "c",
+     "token": "tableplus",
+     "name": "TablePlus",
+     "note": "Database GUI",
+     "symbol": "tablecells",
+     "rec": false,
+     "apps": [
+      "TablePlus.app"
+     ],
+     "icon": "tableplus.png"
+    },
+    {
+     "id": "dbeaver",
+     "kind": "c",
+     "token": "dbeaver-community",
+     "name": "DBeaver",
+     "note": "Free database GUI",
+     "symbol": "tablecells.fill",
+     "rec": false,
+     "apps": [
+      "DBeaver.app"
+     ],
+     "icon": "dbeaver.svg",
+     "hex": "382923"
+    },
+    {
+     "id": "compass",
+     "kind": "c",
+     "token": "mongodb-compass",
+     "name": "MongoDB Compass",
+     "note": "MongoDB GUI",
+     "symbol": "leaf.fill",
+     "rec": false,
+     "apps": [
+      "MongoDB Compass.app"
+     ],
+     "icon": "compass.png"
+    },
+    {
+     "id": "awscli",
+     "kind": "f",
+     "token": "awscli",
+     "name": "AWS CLI",
+     "note": "AWS command line",
+     "symbol": "cloud.fill",
+     "rec": false,
+     "icon": "awscli.png"
+    },
+    {
+     "id": "gcloud",
+     "kind": "c",
+     "token": "gcloud-cli",
+     "name": "Google Cloud CLI",
+     "note": "gcloud",
+     "symbol": "cloud",
+     "rec": false,
+     "apps": [],
+     "icon": "gcloud.png"
+    },
+    {
+     "id": "opentofu",
+     "kind": "f",
+     "token": "opentofu",
+     "name": "OpenTofu",
+     "note": "Infrastructure as code",
+     "symbol": "square.stack.3d.up.fill",
+     "rec": false,
+     "icon": "opentofu.svg",
+     "hex": "FFDA18"
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": "API / Network",
+   "symbol": "network",
+   "tools": [
+    {
+     "id": "postman",
+     "kind": "c",
+     "token": "postman",
+     "name": "Postman",
+     "note": "API testing",
+     "symbol": "paperplane.fill",
+     "rec": true,
+     "apps": [
+      "Postman.app"
+     ],
+     "icon": "postman.png"
+    },
+    {
+     "id": "bruno",
+     "kind": "c",
+     "token": "bruno",
+     "name": "Bruno",
+     "note": "Git-friendly API client",
+     "symbol": "paperplane",
+     "rec": false,
+     "apps": [
+      "Bruno.app"
+     ],
+     "icon": "bruno.svg",
+     "hex": "F4AA41"
+    },
+    {
+     "id": "insomnia",
+     "kind": "c",
+     "token": "insomnia",
+     "name": "Insomnia",
+     "note": "API client",
+     "symbol": "moon.fill",
+     "rec": false,
+     "apps": [
+      "Insomnia.app"
+     ],
+     "icon": "insomnia.png"
+    },
+    {
+     "id": "ngrok",
+     "kind": "c",
+     "token": "ngrok",
+     "name": "ngrok",
+     "note": "Expose localhost to the internet",
+     "symbol": "network",
+     "rec": true,
+     "apps": [],
+     "icon": "ngrok.png"
+    },
+    {
+     "id": "httpie",
+     "kind": "f",
+     "token": "httpie",
+     "name": "HTTPie",
+     "note": "Friendly curl",
+     "symbol": "arrow.left.arrow.right",
+     "rec": false,
+     "icon": "httpie.png"
+    },
+    {
+     "id": "charles",
+     "kind": "c",
+     "token": "charles",
+     "name": "Charles",
+     "note": "HTTP proxy",
+     "symbol": "eye.trianglebadge.exclamationmark",
+     "rec": false,
+     "apps": [
+      "Charles.app"
+     ]
+    },
+    {
+     "id": "wireshark",
+     "kind": "c",
+     "token": "wireshark-app",
+     "name": "Wireshark",
+     "note": "Packet capture",
+     "symbol": "waveform.path.ecg",
+     "rec": false,
+     "apps": [
+      "Wireshark.app"
+     ],
+     "icon": "wireshark.svg",
+     "hex": "1679A7"
+    }
+   ]
+  },
+  {
+   "id": "cli",
+   "title": "CLI",
+   "symbol": "terminal",
+   "tools": [
+    {
+     "id": "make",
+     "kind": "f",
+     "token": "make",
+     "name": "GNU make",
+     "note": "GNU version of make",
+     "symbol": "hammer.fill",
+     "rec": true,
+     "icon": "make.svg",
+     "hex": "A42E2B"
+    },
+    {
+     "id": "imagesnap",
+     "kind": "f",
+     "token": "imagesnap",
+     "name": "imagesnap",
+     "note": "Capture webcam photos from CLI",
+     "symbol": "camera.fill",
+     "rec": true
+    },
+    {
+     "id": "jq",
+     "kind": "f",
+     "token": "jq",
+     "name": "jq",
+     "note": "JSON processor",
+     "symbol": "curlybraces",
+     "rec": false
+    },
+    {
+     "id": "yq",
+     "kind": "f",
+     "token": "yq",
+     "name": "yq",
+     "note": "YAML processor",
+     "symbol": "list.bullet.indent",
+     "rec": false
+    },
+    {
+     "id": "ripgrep",
+     "kind": "f",
+     "token": "ripgrep",
+     "name": "ripgrep",
+     "note": "Very fast text search (rg)",
+     "symbol": "magnifyingglass",
+     "rec": false
+    },
+    {
+     "id": "fd",
+     "kind": "f",
+     "token": "fd",
+     "name": "fd",
+     "note": "Friendly find",
+     "symbol": "doc.text.magnifyingglass",
+     "rec": false
+    },
+    {
+     "id": "fzf",
+     "kind": "f",
+     "token": "fzf",
+     "name": "fzf",
+     "note": "fuzzy finder",
+     "symbol": "line.3.horizontal.decrease",
+     "rec": false,
+     "zshrc": [
+      "source <(fzf --zsh)"
+     ]
+    },
+    {
+     "id": "bat",
+     "kind": "f",
+     "token": "bat",
+     "name": "bat",
+     "note": "cat with syntax highlighting",
+     "symbol": "doc.plaintext",
+     "rec": false
+    },
+    {
+     "id": "eza",
+     "kind": "f",
+     "token": "eza",
+     "name": "eza",
+     "note": "Modern ls",
+     "symbol": "list.bullet",
+     "rec": false,
+     "icon": "eza.png"
+    },
+    {
+     "id": "zoxide",
+     "kind": "f",
+     "token": "zoxide",
+     "name": "zoxide",
+     "note": "Smarter cd",
+     "symbol": "folder.fill",
+     "rec": false,
+     "zshrc": [
+      "eval \"$(zoxide init zsh)\""
+     ]
+    },
+    {
+     "id": "tlrc",
+     "kind": "f",
+     "token": "tlrc",
+     "name": "tldr",
+     "note": "Command examples",
+     "symbol": "book.fill",
+     "rec": false,
+     "icon": "tlrc.png"
+    },
+    {
+     "id": "wget",
+     "kind": "f",
+     "token": "wget",
+     "name": "wget",
+     "note": "Download files",
+     "symbol": "arrow.down.circle",
+     "rec": false,
+     "icon": "wget.svg",
+     "hex": "A42E2B"
+    },
+    {
+     "id": "btop",
+     "kind": "f",
+     "token": "btop",
+     "name": "btop",
+     "note": "CPU / memory monitor",
+     "symbol": "gauge.with.dots.needle.67percent",
+     "rec": false
+    },
+    {
+     "id": "lazygit",
+     "kind": "f",
+     "token": "lazygit",
+     "name": "lazygit",
+     "note": "Git terminal UI",
+     "symbol": "arrow.triangle.merge",
+     "rec": false
+    },
+    {
+     "id": "tmux",
+     "kind": "f",
+     "token": "tmux",
+     "name": "tmux",
+     "note": "Terminal multiplexer",
+     "symbol": "rectangle.split.3x1",
+     "rec": false,
+     "icon": "tmux.svg",
+     "hex": "1BB91F"
+    },
+    {
+     "id": "tree",
+     "kind": "f",
+     "token": "tree",
+     "name": "tree",
+     "note": "Directory tree view",
+     "symbol": "list.bullet.indent",
+     "rec": false
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Apps",
+   "symbol": "square.grid.2x2.fill",
+   "tools": [
+    {
+     "id": "chrome",
+     "kind": "c",
+     "token": "google-chrome",
+     "name": "Google Chrome",
+     "note": "Browser",
+     "symbol": "globe",
+     "rec": false,
+     "apps": [
+      "Google Chrome.app"
+     ],
+     "icon": "chrome.png"
+    },
+    {
+     "id": "firefoxdev",
+     "kind": "c",
+     "token": "firefox@developer-edition",
+     "name": "Firefox Developer",
+     "note": "Browser for developers",
+     "symbol": "globe",
+     "rec": false,
+     "apps": [
+      "Firefox Developer Edition.app"
+     ],
+     "icon": "firefoxdev.png"
+    },
+    {
+     "id": "figma",
+     "kind": "c",
+     "token": "figma",
+     "name": "Figma",
+     "note": "UI design",
+     "symbol": "paintbrush.pointed.fill",
+     "rec": false,
+     "apps": [
+      "Figma.app"
+     ],
+     "icon": "figma.png"
+    },
+    {
+     "id": "slack",
+     "kind": "c",
+     "token": "slack",
+     "name": "Slack",
+     "note": "Team chat",
+     "symbol": "bubble.left.and.bubble.right.fill",
+     "rec": false,
+     "apps": [
+      "Slack.app"
+     ]
+    },
+    {
+     "id": "discord",
+     "kind": "c",
+     "token": "discord",
+     "name": "Discord",
+     "note": "Chat / communities",
+     "symbol": "bubble.left.fill",
+     "rec": false,
+     "apps": [
+      "Discord.app"
+     ],
+     "icon": "discord.png"
+    },
+    {
+     "id": "notion",
+     "kind": "c",
+     "token": "notion",
+     "name": "Notion",
+     "note": "Notes / docs",
+     "symbol": "doc.richtext",
+     "rec": false,
+     "apps": [
+      "Notion.app"
+     ],
+     "icon": "notion.png"
+    },
+    {
+     "id": "obsidian",
+     "kind": "c",
+     "token": "obsidian",
+     "name": "Obsidian",
+     "note": "Markdown notes",
+     "symbol": "note.text",
+     "rec": false,
+     "apps": [
+      "Obsidian.app"
+     ],
+     "icon": "obsidian.png"
+    },
+    {
+     "id": "1password",
+     "kind": "c",
+     "token": "1password",
+     "name": "1Password",
+     "note": "Password manager",
+     "symbol": "key.fill",
+     "rec": false,
+     "apps": [
+      "1Password.app"
+     ],
+     "icon": "1password.png"
+    },
+    {
+     "id": "maccy",
+     "kind": "c",
+     "token": "maccy",
+     "name": "Maccy",
+     "note": "Clipboard history",
+     "symbol": "doc.on.clipboard",
+     "rec": false,
+     "apps": [
+      "Maccy.app"
+     ]
+    },
+    {
+     "id": "stats",
+     "kind": "c",
+     "token": "stats",
+     "name": "Stats",
+     "note": "System stats in menu bar",
+     "symbol": "chart.bar.fill",
+     "rec": false,
+     "apps": [
+      "Stats.app"
+     ]
+    },
+    {
+     "id": "alttab",
+     "kind": "c",
+     "token": "alt-tab",
+     "name": "AltTab",
+     "note": "Windows-style window switcher",
+     "symbol": "rectangle.stack",
+     "rec": false,
+     "apps": [
+      "AltTab.app"
+     ]
+    },
+    {
+     "id": "keka",
+     "kind": "c",
+     "token": "keka",
+     "name": "Keka",
+     "note": "zip / rar / 7z archiver",
+     "symbol": "archivebox.fill",
+     "rec": false,
+     "apps": [
+      "Keka.app"
+     ]
+    },
+    {
+     "id": "appcleaner",
+     "kind": "c",
+     "token": "appcleaner",
+     "name": "AppCleaner",
+     "note": "Uninstall apps cleanly",
+     "symbol": "trash.fill",
+     "rec": false,
+     "apps": [
+      "AppCleaner.app"
+     ]
+    },
+    {
+     "id": "blackhole",
+     "kind": "c",
+     "token": "blackhole-2ch",
+     "name": "BlackHole 2ch",
+     "note": "Virtual audio driver",
+     "symbol": "waveform",
+     "rec": true,
+     "apps": [],
+     "icon": "blackhole.png"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "AI",
+   "symbol": "brain.head.profile",
+   "tools": [
+    {
+     "id": "claude",
+     "kind": "c",
+     "token": "claude",
+     "name": "Claude",
+     "note": "Claude desktop app",
+     "symbol": "sparkle",
+     "rec": false,
+     "apps": [
+      "Claude.app"
+     ],
+     "icon": "claude.png"
+    },
+    {
+     "id": "claudecode",
+     "kind": "c",
+     "token": "claude-code",
+     "name": "Claude Code",
+     "note": "AI coding agent in the terminal",
+     "symbol": "chevron.left.forwardslash.chevron.right",
+     "rec": false,
+     "apps": [],
+     "icon": "claudecode.png"
+    },
+    {
+     "id": "chatgpt",
+     "kind": "c",
+     "token": "chatgpt",
+     "name": "ChatGPT",
+     "note": "ChatGPT desktop app",
+     "symbol": "bubble.left.circle.fill",
+     "rec": false,
+     "apps": [
+      "ChatGPT.app"
+     ],
+     "icon": "chatgpt.png"
+    },
+    {
+     "id": "codex",
+     "kind": "c",
+     "token": "codex",
+     "name": "Codex CLI",
+     "note": "OpenAI coding agent",
+     "symbol": "terminal.fill",
+     "rec": false,
+     "apps": []
+    },
+    {
+     "id": "ollama",
+     "kind": "c",
+     "token": "ollama-app",
+     "name": "Ollama",
+     "note": "Run local AI models",
+     "symbol": "cpu.fill",
+     "rec": false,
+     "apps": [
+      "Ollama.app"
+     ],
+     "icon": "ollama.png"
+    },
+    {
+     "id": "lmstudio",
+     "kind": "c",
+     "token": "lm-studio",
+     "name": "LM Studio",
+     "note": "Run local AI models (GUI)",
+     "symbol": "cpu",
+     "rec": false,
+     "apps": [
+      "LM Studio.app"
+     ],
+     "icon": "lmstudio.png"
+    }
+   ]
+  }
+ ],
+ "scriptOrder": [
+  "ohmyzsh",
+  "rosetta",
+  "nvm",
+  "bun",
+  "eas",
+  "maestro",
+  "zshrc"
+ ],
+ "zshrcOrder": [
+  "ohmyzsh",
+  "p10k",
+  "starship",
+  "fzf",
+  "zoxide",
+  "zshauto",
+  "zshsyntax"
+ ]
+}
