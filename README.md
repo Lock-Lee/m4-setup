@@ -25,6 +25,18 @@ This writes `M4Setup/build/M4 Setup.app` and `M4Setup/build/M4 Setup.dmg`.
 The app is signed ad hoc, so on another Mac right-click it and choose **Open**
 the first time.
 
+## Release
+
+Push a version tag. GitHub Actions builds the app and publishes a release with
+`M4-Setup.dmg` attached, which the site's Download button picks up:
+
+```bash
+git tag v1.1
+git push origin v1.1
+```
+
+Pull requests run the same build without publishing.
+
 ## Add or remove tools
 
 Tools live in `TABS` in `M4Setup/catalog.py`. Each one is a brew formula, a brew

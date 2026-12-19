@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=build
+VERSION="${VERSION:-1.0}"
 APP="$OUT/M4 Setup.app"
 rm -rf "$OUT" && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
@@ -39,6 +40,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 PLIST
 cp catalog.json "$APP/Contents/Resources/"
 cp -R icons "$APP/Contents/Resources/icons"
+plutil -replace CFBundleShortVersionString -string "$VERSION" "$APP/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "$VERSION" "$APP/Contents/Info.plist"
 codesign --force --deep -s - "$APP"
 
 # dmg

@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set version from tag
+        if: github.ref_type == 'tag'
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Build app and dmg
+        run: ./M4Setup/build.sh
+
+      - name: Check the generated install script
+        run: |
+          "M4Setup/build/M4 Setup.app/Contents/MacOS/M4Setup" --print-script > all.sh
+          test -s all.sh
+          zsh -n all.sh
+
+      - name: Rename dmg
+        run: mv "M4Setup/build/M4 Setup.dmg" M4-Setup.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: M4-Setup
+          path: M4-Setup.dmg
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: M4-Setup
+
+      # The asset name must stay M4-Setup.dmg: the site links to it.
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" M4-Setup.dmg \
+            --verify-tag --title "M4 Setup $GITHUB_REF_NAME" --generate-notes
