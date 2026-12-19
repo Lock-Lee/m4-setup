@@ -1,5 +1,9 @@
 # M4 Setup
 
+**[Download for Mac](https://github.com/Lock-Lee/m4-setup/releases/latest/download/M4-Setup.dmg)** · [Website](https://lock-lee.github.io/m4-setup/) · Apple Silicon, macOS 14 or later
+
+![M4 Setup showing the Container / Backend tab](docs/screenshot.jpg)
+
 A small macOS app for setting up an Apple Silicon Mac (M1–M4) for development.
 Pick tools from tabs, press **Install**, and the app opens Terminal and runs a
 Homebrew-based install script for just the items you picked. Items that are
@@ -48,3 +52,7 @@ Icons come from each project's website or from Simple Icons; put a PNG in
 "M4Setup/build/M4 Setup.app/Contents/MacOS/M4Setup" --print-script > /tmp/all.sh
 zsh -n /tmp/all.sh
 ```
+
+## License
+
+[MIT](LICENSE). Tool names and icons belong to their respective owners.
