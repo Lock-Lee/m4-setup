@@ -23,7 +23,7 @@ TABS = [
  ("terminal", "Terminal", "terminal.fill", [
   ("p10k", "f", "powerlevel10k", "Powerlevel10k", "Fast, configurable zsh theme", "", "bolt.fill", 0),
   ("nerdfont", "c", "font-meslo-lg-nerd-font", "MesloLGS Nerd Font", "Icon font for Powerlevel10k", "", "textformat", 0),
-  ("termfont", "s", "", "Terminal icon font", "Use MesloLGS Nerd Font in VS Code, iTerm2 and Terminal", "", "textformat.size", 0),
+  ("termfont", "s", "", "Terminal icon font", "Sets up prompt icons in VS Code, iTerm2 and Terminal", "", "textformat.size", 0),
   ("ohmyzsh", "s", "", "Oh My Zsh", "zsh plugin and theme framework", "", "circle.grid.cross.fill", 0),
   ("zshauto", "f", "zsh-autosuggestions", "zsh-autosuggestions", "Suggests commands from history", "", "text.cursor", 0),
   ("zshsyntax", "f", "zsh-syntax-highlighting", "zsh-syntax-highlighting", "Colors commands as you type", "", "paintpalette.fill", 0),
