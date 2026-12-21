@@ -194,7 +194,7 @@ func buildScript(_ picked: [Tool]) -> String {
     if picked.contains(where: { $0.id == "p10k" }) {
         s += "echo 'Powerlevel10k: open a new Terminal window to start its setup wizard (or run: p10k configure)'\n"
     }
-    if picked.contains(where: { $0.id == "nerdfont" }) {
+    if picked.contains(where: { $0.id == "nerdfont" }) && !picked.contains(where: { $0.id == "termfont" }) {
         s += "echo 'Nerd Font: set \"MesloLGS Nerd Font\" as the font in your terminal settings'\n"
     }
     s += """

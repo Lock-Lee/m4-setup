@@ -128,6 +128,19 @@
      "apps": []
     },
     {
+     "id": "termfont",
+     "kind": "s",
+     "token": "",
+     "name": "Terminal icon font",
+     "note": "Use MesloLGS Nerd Font in VS Code, iTerm2 and Terminal",
+     "symbol": "textformat.size",
+     "rec": false,
+     "check": [
+      "~/.config/m4-setup/terminal-font"
+     ],
+     "script": "bash <<'M4SCRIPT'\n# Use MesloLGS Nerd Font in VS Code, iTerm2 and Terminal.app so prompt icons show.\n# Safe to run again. Previous settings are copied to ~/.config/m4-setup/backup.\n# catalog.py embeds this file in catalog.json: run it again after editing.\nFAMILY=\"MesloLGS Nerd Font\"\nPS_NAME=\"MesloLGSNF-Regular\"\nSTATE=\"$HOME/.config/m4-setup\"\nBACKUP=\"$STATE/backup/$(date +%Y%m%d-%H%M%S)\"\n\nfont() {\n  ls \"$HOME/Library/Fonts/MesloLGSNerdFont-Regular.ttf\" /Library/Fonts/MesloLGSNerdFont-Regular.ttf 2>/dev/null | grep -q . && return 0\n  local brew=/opt/homebrew/bin/brew\n  [ -x \"$brew\" ] || { echo \"   Font missing: also pick MesloLGS Nerd Font\"; return 1; }\n  \"$brew\" install --cask font-meslo-lg-nerd-font </dev/null\n}\n\nvscode() {\n  local dir=\"$HOME/Library/Application Support/Code/User\" key='\"terminal\\.integrated\\.fontFamily\"[[:space:]]*:[[:space:]]*'\n  local file=\"$dir/settings.json\"\n  [ -d \"$dir\" ] || [ -d \"/Applications/Visual Studio Code.app\" ] || { echo \"   VS Code: not installed, skipped\"; return 0; }\n  mkdir -p \"$dir\"\n  if [ ! -s \"$file\" ]; then\n    printf '{\\n    \"terminal.integrated.fontFamily\": \"%s\"\\n}\\n' \"$FAMILY\" > \"$file\" && echo \"   VS Code: done\"\n    return\n  fi\n  grep -Eq \"^[[:space:]]*$key\\\"$FAMILY\\\"\" \"$file\" && { echo \"   VS Code: already set\"; return 0; }\n  cp \"$file\" \"$BACKUP/vscode-settings.json\" || return 1\n  if grep -Eq \"^[[:space:]]*$key\" \"$file\"; then\n    FONT=\"$FAMILY\" perl -0pi -e 's/^(\\s*\"terminal\\.integrated\\.fontFamily\"\\s*:\\s*)\"[^\"\\n]*\"/$1\"$ENV{FONT}\"/m' \"$file\"\n  else\n    FONT=\"$FAMILY\" perl -0pi -e 's/^(\\s*)\\{(\\s*\\})?/$1 . \"{\\n    \\\"terminal.integrated.fontFamily\\\": \\\"$ENV{FONT}\\\"\" . (defined $2 ? \"\\n}\" : \",\")/e' \"$file\"\n  fi\n  if grep -Eq \"$key\\\"$FAMILY\\\"\" \"$file\"; then echo \"   VS Code: done\"; return 0; fi\n  echo \"   VS Code: could not edit settings.json, set terminal.integrated.fontFamily to \\\"$FAMILY\\\" yourself\"\n  return 1\n}\n\niterm() {\n  local id=com.googlecode.iterm2 pb=/usr/libexec/PlistBuddy new=\"$BACKUP/iterm2-new.plist\" i=0 size\n  if ! defaults read \"$id\" \"New Bookmarks\" >/dev/null 2>&1; then\n    [ -d /Applications/iTerm.app ] || { echo \"   iTerm2: not installed, skipped\"; return 0; }\n    echo \"   iTerm2: open it once, quit it, then run this item again\"\n    return 1\n  fi\n  # iTerm2 overwrites its settings on quit, so it must be closed first\n  if pgrep -x iTerm2 >/dev/null; then\n    echo \"   iTerm2: quit it (Cmd+Q), then run this item again\"\n    return 1\n  fi\n  defaults export \"$id\" \"$BACKUP/iterm2.plist\" && cp \"$BACKUP/iterm2.plist\" \"$new\" || return 1\n  while \"$pb\" -c \"Print :'New Bookmarks':$i:Guid\" \"$new\" >/dev/null 2>&1; do\n    size=$(\"$pb\" -c \"Print :'New Bookmarks':$i:'Normal Font'\" \"$new\" 2>/dev/null)\n    size=\"${size##* }\"\n    case \"$size\" in ''|*[!0-9.]*) size=13 ;; esac\n    \"$pb\" -c \"Set :'New Bookmarks':$i:'Normal Font' $PS_NAME $size\" \"$new\" 2>/dev/null \\\n      || \"$pb\" -c \"Add :'New Bookmarks':$i:'Normal Font' string $PS_NAME $size\" \"$new\" || return 1\n    \"$pb\" -c \"Set :'New Bookmarks':$i:'Use Non-ASCII Font' false\" \"$new\" >/dev/null 2>&1\n    i=$((i + 1))\n  done\n  [ \"$i\" -gt 0 ] && defaults import \"$id\" \"$new\" && echo \"   iTerm2: done\"\n}\n\nterminal() {\n  defaults export com.apple.Terminal \"$BACKUP/terminal.plist\" || return 1\n  osascript -e 'tell application \"Terminal\"' \\\n    -e \"set font name of default settings to \\\"$PS_NAME\\\"\" \\\n    -e \"set font name of startup settings to \\\"$PS_NAME\\\"\" \\\n    -e 'end tell' >/dev/null && echo \"   Terminal: done\"\n}\n\nmain() {\n  local bad=0\n  mkdir -p \"$BACKUP\" && font || return 1\n  vscode || bad=1\n  iterm || bad=1\n  terminal || bad=1\n  [ \"$bad\" = 0 ] && touch \"$STATE/terminal-font\"\n}\nmain\nM4SCRIPT"
+    },
+    {
      "id": "ohmyzsh",
      "kind": "s",
      "token": "",
@@ -1270,7 +1283,8 @@
   "bun",
   "eas",
   "maestro",
-  "zshrc"
+  "zshrc",
+  "termfont"
  ],
  "zshrcOrder": [
   "ohmyzsh",

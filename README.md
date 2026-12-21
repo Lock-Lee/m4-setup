@@ -9,8 +9,8 @@ Pick tools from tabs, press **Install**, and the app opens Terminal and runs a
 Homebrew-based install script for just the items you picked. Items that are
 already installed show as **Installed**.
 
-About 100 tools in 10 tabs: Essentials, Terminal (Powerlevel10k, Nerd Font,
-Oh My Zsh, zsh plugins), Editor / IDE, Mobile (Maestro, CocoaPods, JDK 17,
+About 100 tools in 10 tabs: Essentials, Terminal (Powerlevel10k, Nerd Font
+and setting it in your terminals, Oh My Zsh, zsh plugins), Editor / IDE, Mobile (Maestro, CocoaPods, JDK 17,
 scrcpy…), Languages, Container / Backend (OrbStack, Docker…), API / Network,
 CLI, Apps and AI.
 
@@ -44,7 +44,8 @@ Pull requests run the same build without publishing.
 ## Add or remove tools
 
 Tools live in `TABS` in `M4Setup/catalog.py`. Each one is a brew formula, a brew
-cask or a small script. After editing, regenerate `catalog.json` and the icons
+cask or a small script (longer ones live in their own file, like
+`terminal-font.sh`). After editing, regenerate `catalog.json` and the icons
 (this checks every name against the Homebrew API), then build again:
 
 ```bash

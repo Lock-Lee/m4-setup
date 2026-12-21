@@ -23,6 +23,7 @@ TABS = [
  ("terminal", "Terminal", "terminal.fill", [
   ("p10k", "f", "powerlevel10k", "Powerlevel10k", "Fast, configurable zsh theme", "", "bolt.fill", 0),
   ("nerdfont", "c", "font-meslo-lg-nerd-font", "MesloLGS Nerd Font", "Icon font for Powerlevel10k", "", "textformat", 0),
+  ("termfont", "s", "", "Terminal icon font", "Use MesloLGS Nerd Font in VS Code, iTerm2 and Terminal", "", "textformat.size", 0),
   ("ohmyzsh", "s", "", "Oh My Zsh", "zsh plugin and theme framework", "", "circle.grid.cross.fill", 0),
   ("zshauto", "f", "zsh-autosuggestions", "zsh-autosuggestions", "Suggests commands from history", "", "text.cursor", 0),
   ("zshsyntax", "f", "zsh-syntax-highlighting", "zsh-syntax-highlighting", "Colors commands as you type", "", "paintpalette.fill", 0),
@@ -133,6 +134,11 @@ TABS = [
  ]),
 ]
 
+def embed(name):
+    """A bash file in this folder that defines main(), as a script item"""
+    body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name)).read()
+    return f"bash <<'M4SCRIPT'\n{body}main\nM4SCRIPT"
+
 # Scripts for kind s: (check paths, script). ~ = home, * = glob
 SCRIPTS = {
  "rosetta": (["/Library/Apple/usr/libexec/oah/libRosettaRuntime"], "softwareupdate --install-rosetta --agree-to-license"),
@@ -142,6 +148,7 @@ SCRIPTS = {
  "eas": (["~/.nvm/versions/node/*/bin/eas"], '[ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh"\nif command -v npm >/dev/null; then npm install -g eas-cli; else echo "Skipping EAS CLI: Node not found (also pick nvm + Node LTS)"; fi'),
  "zshrc": (["zshrc-marker"], ""),
  "ohmyzsh": (["~/.oh-my-zsh/oh-my-zsh.sh"], 'RUNZSH=no CHSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc'),
+ "termfont": (["~/.config/m4-setup/terminal-font"], embed("terminal-font.sh")),
 }
 # Lines appended to ~/.zshrc when the item is picked, in this order
 # (Oh My Zsh first, syntax highlighting must be last)
@@ -155,7 +162,7 @@ ZSHRC = {
  "zshsyntax": ['source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh'],
 }
 # Script run order (prerequisites first)
-SCRIPT_ORDER = ["ohmyzsh", "rosetta", "nvm", "bun", "eas", "maestro", "zshrc"]
+SCRIPT_ORDER = ["ohmyzsh", "rosetta", "nvm", "bun", "eas", "maestro", "zshrc", "termfont"]
 
 SI_VER = "16.41.0"
 HOMEPAGES = {"ohmyzsh": "https://ohmyz.sh", "maestro": "https://maestro.dev", "nvm": "", "bun": "https://bun.sh"}
