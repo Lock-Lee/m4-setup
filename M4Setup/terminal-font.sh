@@ -1,4 +1,5 @@
-# Use MesloLGS Nerd Font in VS Code, iTerm2 and Terminal.app so prompt icons show.
+# Use MesloLGS Nerd Font in VS Code, iTerm2 and Terminal.app so prompt icons show,
+# and give Powerlevel10k a ready-made config. Needs no input.
 # Safe to run again. Previous settings are copied to ~/.config/m4-setup/backup.
 # catalog.py embeds this file in catalog.json: run it again after editing.
 FAMILY="MesloLGS Nerd Font"
@@ -34,24 +35,25 @@ vscode() {
   return 1
 }
 
-iterm() {
-  local id=com.googlecode.iterm2 pb=/usr/libexec/PlistBuddy new="$BACKUP/iterm2-new.plist" i=0 waited=0 size
-  if ! defaults read "$id" "New Bookmarks" >/dev/null 2>&1; then
-    [ -d /Applications/iTerm.app ] || { echo "   iTerm2: not installed, skipped"; return 0; }
-    echo "   iTerm2: open it once, quit it, then run this item again"
-    return 1
+# Write the font into iTerm2's settings. iTerm2 must not be running.
+iterm_set() {
+  local id=com.googlecode.iterm2 pb=/usr/libexec/PlistBuddy new="$BACKUP/iterm2-new.plist" i=0 size guid
+  local preset=/Applications/iTerm.app/Contents/Resources/DefaultBookmark.plist
+  if defaults read "$id" "New Bookmarks" >/dev/null 2>&1; then
+    defaults export "$id" "$BACKUP/iterm2.plist" && cp "$BACKUP/iterm2.plist" "$new" || return 1
+  else
+    # Never opened: create the first profile from iTerm2's own default
+    defaults export "$id" "$new" 2>/dev/null
+    [ -s "$new" ] || plutil -create xml1 "$new" || return 1
+    guid=$(uuidgen)
+    "$pb" -c "Add :'New Bookmarks' array" -c "Add :'New Bookmarks':0 dict" \
+      -c "Merge $preset :'New Bookmarks':0" "$new" >/dev/null || return 1
+    "$pb" -c "Delete :'New Bookmarks':0:Guid" "$new" >/dev/null 2>&1
+    "$pb" -c "Delete :'New Bookmarks':0:Name" "$new" >/dev/null 2>&1
+    "$pb" -c "Delete :'Default Bookmark Guid'" "$new" >/dev/null 2>&1
+    "$pb" -c "Add :'New Bookmarks':0:Guid string $guid" -c "Add :'New Bookmarks':0:Name string Default" \
+      -c "Add :'Default Bookmark Guid' string $guid" "$new" || return 1
   fi
-  # iTerm2 overwrites its settings on quit, so it must be closed first
-  if pgrep -x iTerm2 >/dev/null; then
-    echo "   iTerm2: click its window and press Cmd+Q to continue (waiting up to 5 minutes)"
-    while pgrep -x iTerm2 >/dev/null; do
-      [ "$waited" -lt 300 ] || { echo "   iTerm2: still open, quit it and run this item again"; return 1; }
-      sleep 1
-      waited=$((waited + 1))
-    done
-    sleep 2
-  fi
-  defaults export "$id" "$BACKUP/iterm2.plist" && cp "$BACKUP/iterm2.plist" "$new" || return 1
   while "$pb" -c "Print :'New Bookmarks':$i:Guid" "$new" >/dev/null 2>&1; do
     size=$("$pb" -c "Print :'New Bookmarks':$i:'Normal Font'" "$new" 2>/dev/null)
     size="${size##* }"
@@ -61,8 +63,37 @@ iterm() {
     "$pb" -c "Set :'New Bookmarks':$i:'Use Non-ASCII Font' false" "$new" >/dev/null 2>&1
     i=$((i + 1))
   done
-  [ "$i" -gt 0 ] && defaults import "$id" "$new" && echo "   iTerm2: done" || return 1
-  [ "$waited" = 0 ] || open -a iTerm
+  [ "$i" -gt 0 ] && defaults import "$id" "$new"
+}
+
+iterm_when_closed() {
+  while pgrep -x iTerm2 >/dev/null; do sleep 1; done
+  sleep 2
+  iterm_set && touch "$STATE/terminal-font"
+}
+
+iterm() {
+  [ -d /Applications/iTerm.app ] || { echo "   iTerm2: not installed, skipped"; return 0; }
+  # iTerm2 overwrites its settings on quit. If it is open, leave its sessions
+  # alone and let a detached process set the font once it is closed.
+  if pgrep -x iTerm2 >/dev/null; then
+    export PS_NAME STATE BACKUP
+    export -f iterm_set iterm_when_closed
+    perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' bash -c iterm_when_closed </dev/null >"$STATE/iterm2.log" 2>&1 &
+    PENDING=1
+    echo "   iTerm2: is open, the font will be set the next time you quit it"
+    return 0
+  fi
+  iterm_set && echo "   iTerm2: done"
+}
+
+# Powerlevel10k: start with its rainbow preset and icons on, instead of the
+# setup wizard. An existing ~/.p10k.zsh is never changed.
+prompt() {
+  local preset=/opt/homebrew/share/powerlevel10k/config/p10k-rainbow.zsh
+  [ -f "$preset" ] && [ ! -e "$HOME/.p10k.zsh" ] || return 0
+  sed 's/POWERLEVEL9K_MODE=.*/POWERLEVEL9K_MODE=nerdfont-v3/' "$preset" > "$HOME/.p10k.zsh" \
+    && echo "   Powerlevel10k: done (run p10k configure to change the style)"
 }
 
 terminal() {
@@ -75,9 +106,12 @@ terminal() {
 
 main() {
   local bad=0
+  PENDING=0
   mkdir -p "$BACKUP" && font || return 1
   vscode || bad=1
   iterm || bad=1
   terminal || bad=1
-  [ "$bad" = 0 ] && touch "$STATE/terminal-font"
+  prompt || bad=1
+  [ "$bad" = 0 ] || return 1
+  [ "$PENDING" = 1 ] || touch "$STATE/terminal-font"
 }
