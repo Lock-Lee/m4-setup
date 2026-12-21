@@ -35,7 +35,7 @@ vscode() {
 }
 
 iterm() {
-  local id=com.googlecode.iterm2 pb=/usr/libexec/PlistBuddy new="$BACKUP/iterm2-new.plist" i=0 size
+  local id=com.googlecode.iterm2 pb=/usr/libexec/PlistBuddy new="$BACKUP/iterm2-new.plist" i=0 waited=0 size
   if ! defaults read "$id" "New Bookmarks" >/dev/null 2>&1; then
     [ -d /Applications/iTerm.app ] || { echo "   iTerm2: not installed, skipped"; return 0; }
     echo "   iTerm2: open it once, quit it, then run this item again"
@@ -43,8 +43,13 @@ iterm() {
   fi
   # iTerm2 overwrites its settings on quit, so it must be closed first
   if pgrep -x iTerm2 >/dev/null; then
-    echo "   iTerm2: quit it (Cmd+Q), then run this item again"
-    return 1
+    echo "   iTerm2: click its window and press Cmd+Q to continue (waiting up to 5 minutes)"
+    while pgrep -x iTerm2 >/dev/null; do
+      [ "$waited" -lt 300 ] || { echo "   iTerm2: still open, quit it and run this item again"; return 1; }
+      sleep 1
+      waited=$((waited + 1))
+    done
+    sleep 2
   fi
   defaults export "$id" "$BACKUP/iterm2.plist" && cp "$BACKUP/iterm2.plist" "$new" || return 1
   while "$pb" -c "Print :'New Bookmarks':$i:Guid" "$new" >/dev/null 2>&1; do
@@ -56,7 +61,8 @@ iterm() {
     "$pb" -c "Set :'New Bookmarks':$i:'Use Non-ASCII Font' false" "$new" >/dev/null 2>&1
     i=$((i + 1))
   done
-  [ "$i" -gt 0 ] && defaults import "$id" "$new" && echo "   iTerm2: done"
+  [ "$i" -gt 0 ] && defaults import "$id" "$new" && echo "   iTerm2: done" || return 1
+  [ "$waited" = 0 ] || open -a iTerm
 }
 
 terminal() {
